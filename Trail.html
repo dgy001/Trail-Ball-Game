@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Trail Battle Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双人轨迹对战 · Trail Ball</title>
     <style>
         body {
     margin: 0; 
@@ -17,6 +18,7 @@
     background: #f7f7f0;
 }
 #overlay {
+            z-index: 1001;
             position: fixed;
             top: 0;
             left: 0;
@@ -31,6 +33,10 @@
         }
 
         #skillSelect {
+            max-height: 90vh;
+            overflow: auto;
+            touch-action: pan-y;
+            box-sizing: border-box;
             background: rgba(255, 255, 255, 0.95);
             padding: 40px;
             border-radius: 15px;
@@ -155,6 +161,7 @@
                 const startButton = document.getElementById('startButton');
                 if (selectedSkills.player1 && selectedSkills.player2) {
                     startButton.disabled = false;
+                    startButton.textContent = '开始对战';
                 }
             });
         });
@@ -797,10 +804,6 @@ this.player2 = new Player(canvas.width-200,canvas.height/2,'#8faad9',{
             game.start();
         }
 
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Helvetica:wght@400;700&display=swap';
-        document.head.appendChild(link);
     </script>
 </body>
 </html>
